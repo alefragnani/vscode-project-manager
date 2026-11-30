@@ -9,8 +9,11 @@
 
 English | [简体中文](README.zh-CN.md)
 
-# What's new in Project Manager 13.1
+# What's new in Project Manager 13.2
 
+* Expose public **Extension API**
+* Display **Git branch** in the **Side Bar**
+* Adds **Azerbaijani** translation
 * Improved **Tags** support
 * Improved **auto-detected projects** support
 * Fully Open Source again

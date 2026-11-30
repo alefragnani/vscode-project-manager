@@ -2,7 +2,7 @@
 	"name": "project-manager",
 	"displayName": "Project Manager",
 	"description": "Easily switch between projects",
-	"version": "13.1.1",
+	"version": "13.2.0",
 	"publisher": "alefragnani",
 	"engines": {
 		"vscode": "^1.101.0"
