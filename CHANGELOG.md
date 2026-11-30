@@ -1,3 +1,40 @@
+## [13.2.0] - 2026-11-30
+### Added
+- Expose a public extension API to save and list projects (issue [#818](https://github.com/alefragnani/vscode-project-manager/issues/818))
+- Display the Git branch in the Side Bar (Thanks to @petternorman PR [#884](https://github.com/alefragnani/vscode-project-manager/pull/884))
+- **az** translations (Thanks to @jamalkamaladdin PR [#975](https://github.com/alefragnani/vscode-project-manager/pull/975))
+- **zh-cn** README localization (Thanks to @cxf2015 PR [#933](https://github.com/alefragnani/vscode-project-manager/pull/933))
+
+### Changed
+- Correct a README typo (Thanks to @inmaso PR [#951](https://github.com/alefragnani/vscode-project-manager/pull/951))
+
+### Fixed
+- Reserved characters such as `#` in remote `rootPath` values (Thanks to @guyua9 PR [#952](https://github.com/alefragnani/vscode-project-manager/pull/952))
+- Remote SSH project matching by authority (Thanks to @guyua9 PR [#931](https://github.com/alefragnani/vscode-project-manager/pull/931))
+- Side Bar extension host crash when no current project is set (Thanks to @wahajahmed010 PR [#939](https://github.com/alefragnani/vscode-project-manager/pull/939))
+- Extension Host crash when there is no current project (Thanks to @1fanwang PR [#956](https://github.com/alefragnani/vscode-project-manager/pull/956))
+- Invalid JSON in the Ukrainian localization file (Thanks to @samiashi PR [#985](https://github.com/alefragnani/vscode-project-manager/pull/985))
+- Invalid JSON in the Russian localization file (Thanks to @feodor-ra PR [#982](https://github.com/alefragnani/vscode-project-manager/pull/982))
+
+### Internal
+- Security Alert: minimatch (dependabot [PR #925](https://github.com/alefragnani/vscode-project-manager/pull/925))
+- Security Alert: brace-expansion (dependabot [PR #934](https://github.com/alefragnani/vscode-project-manager/pull/934))
+- Security Alert: js-yaml (dependabot [PR #941](https://github.com/alefragnani/vscode-project-manager/pull/941))
+- Security Alert: fast-uri (dependabot [PR #932](https://github.com/alefragnani/vscode-project-manager/pull/932))
+- Security Alert: js-yaml (dependabot [PR #963](https://github.com/alefragnani/vscode-project-manager/pull/963))
+- Security Alert: fast-uri (dependabot [PR #960](https://github.com/alefragnani/vscode-project-manager/pull/960))
+- Security Alert: brace-expansion (dependabot [PR #959](https://github.com/alefragnani/vscode-project-manager/pull/959))
+- Security Alert: browserslist (dependabot [PR #974](https://github.com/alefragnani/vscode-project-manager/pull/974))
+- Security Alert: fast-uri (dependabot [PR #973](https://github.com/alefragnani/vscode-project-manager/pull/973))
+- Security Alert: brace-expansion (dependabot [PR #989](https://github.com/alefragnani/vscode-project-manager/pull/989))
+- Security Alert: serialize-javascript, mocha and terser-webpack-plugin (dependabot [PR #987](https://github.com/alefragnani/vscode-project-manager/pull/987))
+- Security Alert: js-yaml (dependabot [PR #976](https://github.com/alefragnani/vscode-project-manager/pull/976))
+- Security Alert: glob (dependabot [PR #1000](https://github.com/alefragnani/vscode-project-manager/pull/1000))
+- Security Alert: serialize-javascript (dependabot [PR #1001](https://github.com/alefragnani/vscode-project-manager/pull/1001))
+- Security Alert: minimatch (dependabot [PR #1002](https://github.com/alefragnani/vscode-project-manager/pull/1002))
+- Security Alert: fast-uri (dependabot [PR #995](https://github.com/alefragnani/vscode-project-manager/pull/995))
+
+
 ## [13.1.1] - 2026-03-31
 ### Internal
 - Failed publishing on open-vsx (issue [#920](https://github.com/alefragnani/vscode-project-manager/issues/920))

@@ -19,6 +19,35 @@ export class ProjectManagerContentProvider implements ContentProvider {
     public provideChangeLog(): ChangeLogItem[] {
         const changeLog: ChangeLogItem[] = [];
 
+        changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "13.2.0", releaseDate: "November 2026" } });
+        changeLog.push({ kind: ChangeLogKind.NEW, detail: { message: "Expose public extension API to save and list projects", id: 818, kind: IssueKind.Issue } });
+        changeLog.push({ kind: ChangeLogKind.NEW, detail: { message: "Display Git branch in the Side Bar", id: 884, kind: IssueKind.PR, kudos: "@petternorman" } });
+        changeLog.push({ kind: ChangeLogKind.NEW, detail: { message: "<b>az</b> translations", id: 975, kind: IssueKind.PR, kudos: "@jamalkamaladdin" } });
+        changeLog.push({ kind: ChangeLogKind.NEW, detail: { message: "<b>zh-cn</b> README localization", id: 933, kind: IssueKind.PR, kudos: "@cxf2015" } });
+        changeLog.push({ kind: ChangeLogKind.CHANGED, detail: { message: "Correct a README typo", id: 951, kind: IssueKind.PR, kudos: "@inmaso" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Reserved characters in remote <code>rootPath</code> values", id: 952, kind: IssueKind.PR, kudos: "@guyua9" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Remote SSH project matching by authority", id: 931, kind: IssueKind.PR, kudos: "@guyua9" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Extension Host crash when no current project is set", id: 939, kind: IssueKind.PR, kudos: "@wahajahmed010" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Extension Host crash when there is no current project", id: 956, kind: IssueKind.PR, kudos: "@1fanwang" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Invalid JSON in the Ukrainian localization file", id: 985, kind: IssueKind.PR, kudos: "@samiashi" } });
+        changeLog.push({ kind: ChangeLogKind.FIXED, detail: { message: "Invalid JSON in the Russian localization file", id: 982, kind: IssueKind.PR, kudos: "@feodor-ra" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: minimatch", id: 925, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: brace-expansion", id: 934, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: js-yaml", id: 941, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: fast-uri", id: 932, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: js-yaml", id: 963, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: fast-uri", id: 960, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: brace-expansion", id: 959, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: browserslist", id: 974, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: fast-uri", id: 973, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: brace-expansion", id: 989, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: serialize-javascript, mocha and terser-webpack-plugin", id: 987, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: js-yaml", id: 976, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: glob", id: 1000, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: serialize-javascript", id: 1001, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: minimatch", id: 1002, kind: IssueKind.PR, kudos: "dependabot" } });
+        changeLog.push({ kind: ChangeLogKind.INTERNAL, detail: { message: "Security Alert: fast-uri", id: 995, kind: IssueKind.PR, kudos: "dependabot" } });
+
         changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "13.1.0", releaseDate: "March 2026" } });
         changeLog.push({
             kind: ChangeLogKind.NEW,
@@ -408,136 +437,6 @@ export class ProjectManagerContentProvider implements ContentProvider {
                 kind: IssueKind.PR,
                 kudos: "dependabot"
             }
-        });
-
-        changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "12.7.0", releaseDate: "August 2022" } });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Improve <b>List</b> performance",
-                id: 628,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Filter project in Activity Bar",
-                id: 213,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Accept case changes during project rename",
-                id: 622,
-                kind: IssueKind.PR,
-                kudos: "@gdh1995"
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.FIXED,
-            detail: {
-                message: "Wrong description for <b>File Manager</b> in Linux",
-                id: 618,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.FIXED,
-            detail: {
-                message: "Projects not being auto-detected if cache is false",
-                id: 448,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.INTERNAL,
-            detail: {
-                message: "Improve extension startup",
-                id: 625,
-                kind: IssueKind.Issue
-            }
-        });
-
-        changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "12.6.1", releaseDate: "June 2022" } });
-        changeLog.push({
-            kind: ChangeLogKind.INTERNAL,
-            detail: "Add <b>GitHub Sponsors</b> support"
-        });
-
-        changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "12.6.0", releaseDate: "May 2022" } });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Setting to decide if switching projects on same window should ask for confirmation",
-                id: 346,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "<b>Open in New Window</b> button in Project List picker",
-                id: 570,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Support Settings Categories API",
-                id: 554,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.FIXED,
-            detail: {
-                message: "Typo in <b>openInCurrenWindowIfEmpty</b> setting",
-                id: 587,
-                kind: IssueKind.PR,
-                kudos: "@apettenati"
-            }
-        });
-
-        changeLog.push({ kind: ChangeLogKind.VERSION, detail: { releaseNumber: "12.5.0", releaseDate: "January 2022" } });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "New setting to support symlinks on baseFolder setting",
-                id: 583,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Support new MacOS File Menu API",
-                id: 555,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.NEW,
-            detail: {
-                message: "Support new createStatusBarItem API",
-                id: 521,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.CHANGED,
-            detail: {
-                message: "Remove watchFile interval",
-                id: 575,
-                kind: IssueKind.Issue
-            }
-        });
-        changeLog.push({
-            kind: ChangeLogKind.INTERNAL,
-            detail: "<b>Duckly</b> becomes a Sponsor"
         });
 
         return changeLog;
