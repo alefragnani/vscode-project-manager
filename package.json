@@ -1159,7 +1159,7 @@
 	},
 	"dependencies": {
 		"glob": "^14.0.7",
-		"minimatch": "^11.0.7",
+		"minimatch": "^11.0.8",
 		"vscode-ext-codicons": "^1.4.0",
 		"vscode-ext-help-and-feedback-view": "^1.0.1",
 		"walker": "^1.0.7"
