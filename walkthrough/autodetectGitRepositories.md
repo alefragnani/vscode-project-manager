@@ -15,7 +15,7 @@ Simply define the `baseFolders` setting with the folders where your projects are
         "node_modules", 
         "out", 
         "typings", 
-        "test"
+        "test",
         "fork*"
     ],
 ```

@@ -15,7 +15,7 @@
         "node_modules", 
         "out", 
         "typings", 
-        "test"
+        "test",
         "fork*"
     ],
 ```
