@@ -1069,7 +1069,7 @@
 						"title": "%projectManager.walkthroughs.autoDetectGitRepositories.title%",
 						"description": "%projectManager.walkthroughs.autoDetectGitRepositories.description%",
 						"media": {
-							"markdown": "walkthrough/autoDetectGitRepositories.md"
+							"markdown": "walkthrough/autodetectGitRepositories.md"
 						}
 					},
 					{
