@@ -1,0 +1,102 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Validate and package
+    runs-on: ubuntu-latest
+    outputs:
+      filename: ${{ steps.package.outputs.filename }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Verify release tag
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Release tag must be a stable version in the form vX.Y.Z."
+            exit 1
+          fi
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag does not match package.json version."
+            exit 1
+          fi
+          git fetch origin +refs/heads/master:refs/remotes/origin/master
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse refs/remotes/origin/master)" ]]; then
+            echo "::error::Release tag must point to the current master tip."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run lint
+      - run: xvfb-run -a npm test
+      - name: Package extension
+        id: package
+        run: |
+          npx --no-install vsce package --githubBranch master
+          node -e 'const { name, version } = require("./package.json"); console.log(`filename=${name}-${version}.vsix`)' >> "$GITHUB_OUTPUT"
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-vsix
+          path: ${{ steps.package.outputs.filename }}
+          if-no-files-found: error
+
+  publish-marketplace:
+    name: Publish to Visual Studio Marketplace
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+      - run: npx --no-install vsce publish --oidc --packagePath "$VSIX_PATH"
+        env:
+          VSIX_PATH: ${{ needs.package.outputs.filename }}
+
+  publish-open-vsx:
+    name: Publish to Open VSX
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+      - run: npx --no-install ovsx publish "$VSIX_PATH" --trusted-publishing
+        env:
+          VSIX_PATH: ${{ needs.package.outputs.filename }}
