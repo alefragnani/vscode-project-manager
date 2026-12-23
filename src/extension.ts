@@ -568,7 +568,8 @@ export async function activate(context: vscode.ExtensionContext) {
 
         const picked = await pickTags(projectStorage, project.tags, {
             useDefaultTags: true,
-            useNoTagsDefined: false
+            useNoTagsDefined: false,
+            allowAddingNewTags: true
         });
 
         if (picked) {

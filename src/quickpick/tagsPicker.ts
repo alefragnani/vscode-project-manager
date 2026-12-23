@@ -123,9 +123,11 @@ export async function pickTags(storage: ProjectStorage, preselected: string[], o
                 return;
             }
 
-            const existingConfigTags = config.get<string[]>("tags") ?? [];
+            // read again, because the configuration is a snapshot and doesn't have the tags added while picking
+            const currentConfig = workspace.getConfiguration("projectManager");
+            const existingConfigTags = currentConfig.get<string[]>("tags") ?? [];
             const mergedConfigTags = [ ...new Set([ ...existingConfigTags, ...newTagsFromInput ]) ];
-            await config.update("tags", mergedConfigTags, true);
+            await currentConfig.update("tags", mergedConfigTags, true);
 
             const currentlySelectedLabels = quickPick.selectedItems.map(item => item.label);
             currentPreselected = [ ...new Set([ ...currentlySelectedLabels, ...newTagsFromInput ]) ];
