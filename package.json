@@ -1160,7 +1160,7 @@
 		"webpack-cli": "^4.8.0"
 	},
 	"dependencies": {
-		"glob": "^14.0.7",
+		"glob": "^15.0.14",
 		"minimatch": "^11.0.10",
 		"vscode-ext-codicons": "^1.4.0",
 		"vscode-ext-help-and-feedback-view": "^1.0.1",
